@@ -1,5 +1,7 @@
 # Subtly
 
+**Website:** https://yousefc63.github.io/subtly
+
 **Local Whisper captions for Adobe Premiere Pro — Arabic + English.**
 Transcribes the active sequence on your own computer and adds a synced captions track. No cloud, no per-minute cost.
 
@@ -9,10 +11,10 @@ Transcribes the active sequence on your own computer and adds a synced captions 
 
 | | |
 |---|---|
-| **Windows (recommended)** | [Subtly-Setup-1.1.0.exe](releases/Subtly-Setup-1.1.0.exe) — everything included, no Python needed |
-| macOS (beta) | [Subtly-Mac-1.1.0.zip](releases/Subtly-Mac-1.1.0.zip) — needs Python 3.12 from python.org, then run `install.command` |
-| Signed panel only (ZXP) | [Subtly-1.1.0.zxp](releases/Subtly-1.1.0.zxp) — requires Python 3.12 + `faster-whisper` |
-| Update package | [Subtly-Update-1.1.0.zip](releases/Subtly-Update-1.1.0.zip) |
+| **Windows (recommended)** | [Subtly-Setup-1.1.1.exe](releases/Subtly-Setup-1.1.1.exe) — everything included, no Python needed |
+| macOS (beta) | [Subtly-Mac-1.1.1.zip](releases/Subtly-Mac-1.1.1.zip) — needs Python 3.12 from python.org, then run `install.command` |
+| Signed panel only (ZXP) | [Subtly-1.1.1.zxp](releases/Subtly-1.1.1.zxp) — requires Python 3.12 + `faster-whisper` |
+| Update package | [Subtly-Update-1.1.1.zip](releases/Subtly-Update-1.1.1.zip) |
 | دليل التشغيل (عربي) | [Subtly-Guide-AR.pdf](releases/Subtly-Guide-AR.pdf) |
 
 After installing, restart Premiere Pro and open **Window › Extensions › Subtly**.
