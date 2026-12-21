@@ -206,6 +206,8 @@ header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg
 .dlc .tag{font:500 12.5px "IBM Plex Sans Arabic",sans-serif;padding:3px 10px;border-radius:20px;background:var(--soft);color:var(--mute)}
 .dlc ul{margin:0;padding-inline-start:20px;color:var(--mute)}
 .dlc .btn{align-self:flex-start;margin-top:auto}
+.macbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}.macbtns .btn{margin-top:0}
+.which{font-size:13.5px;color:var(--mute)}
 .more{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-size:15.5px}
 @media(max-width:760px){.dl{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -222,9 +224,13 @@ header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg
         <a class="btn main" href="https://github.com/yousefc63/subtly/raw/main/releases/Subtly-Setup-1.2.0.exe"><span data-t="dlWin">تنزيل لـ Windows</span> <small>67 MB</small></a>
       </div>
       <div class="dlc">
-        <h3>macOS <span class="tag" data-t="beta">تجريبي</span></h3>
+        <h3>macOS</h3>
         <ul id="macList"></ul>
-        <a class="btn alt" href="https://github.com/yousefc63/subtly/raw/main/releases/Subtly-Mac-1.2.0.zip"><span data-t="dlMac">تنزيل لـ macOS</span> <small>0.2 MB</small></a>
+        <div class="macbtns">
+          <a class="btn alt" href="https://github.com/yousefc63/subtly/releases/download/v1.2.0/Subtly-1.2.0-mac-arm64.pkg"><span data-t="dlMacArm">Apple Silicon (M1 وأحدث)</span> <small>79 MB</small></a>
+          <a class="btn alt" href="https://github.com/yousefc63/subtly/releases/download/v1.2.0/Subtly-1.2.0-mac-x86_64.pkg"><span data-t="dlMacIntel">Intel</span> <small>96 MB</small></a>
+        </div>
+        <p class="which" data-t="macWhich">لمعرفة نوع جهازك: قائمة Apple ← About This Mac. إذا ظهر «Chip Apple M…» فاختر Apple Silicon، وإذا ظهر «Processor Intel» فاختر Intel.</p>
       </div>
     </div>
     <div class="more">
@@ -280,11 +286,12 @@ feats:[["تفريغ على جهازك","لا يُرفع الصوت إلى أي �
 ["تقسيم حسب المعنى","يختار طول كل ترجمة تلقائيًا من كلمة إلى خمس كلمات حسب العبارة، أو حدّد أقصى عدد بنفسك."],
 ["يتعلّم من تصحيحاتك","أضف الأسماء والمصطلحات المتكررة لرفع الدقة، وما تصحّحه أكثر من مرة يُطبَّق تلقائيًا في المرات القادمة."],
 ["تصدير وتحديث","أضف الترجمات إلى الخط الزمني أو صدّرها SRT أو VTT أو TXT، وتصلك الإصدارات الجديدة من داخل اللوحة."]],
-steps:[["ثبّت Subtly","ملف تثبيت واحد على Windows يضم كل ما يلزم، دون تثبيت Python أو أي مكتبة يدويًا."],
+steps:[["ثبّت Subtly","ملف تثبيت واحد على Windows أو macOS يضم كل ما يلزم، دون تثبيت Python أو أي مكتبة يدويًا."],
 ["افتح التسلسل واضغط «تفريغ الصوت»","اختر التسلسل كاملًا أو المسافة بين In و Out، واكتب الأسماء المتكررة إن وُجدت."],
 ["راجع ثم أضف إلى الخط الزمني","عدّل أي كلمة داخل اللوحة، ثم أضف مسار الترجمات ونسّقه من Essential Graphics."]],
-win:["Windows 10 أو 11","يتضمن Python ومكتبات التفريغ","تسريع تلقائي ببطاقات NVIDIA"],
-mac:["أجهزة Apple Silicon و Intel","يتطلب تثبيت Python 3.12 من python.org","المعالجة على CPU"],
+win:["Windows 10 أو 11","يتضمن Python ومكتبات التفريغ","ينزّل نموذج التفريغ أثناء التثبيت، فيكون جاهزًا من أول استخدام","تسريع تلقائي ببطاقات NVIDIA"],
+mac:["ملف تثبيت واحد يتضمن Python ومكتبات التفريغ","macOS على أجهزة Apple Silicon و Intel","عند أول فتح: انقر بزر الفأرة الأيمن على الملف واختر Open"],
+dlMacArm:"Apple Silicon (M1 وأحدث)",dlMacIntel:"Intel",macWhich:"لمعرفة نوع جهازك: قائمة Apple ← About This Mac. إذا ظهر «Chip Apple M…» فاختر Apple Silicon، وإذا ظهر «Processor Intel» فاختر Intel.",
 faq:[["هل يُرفع الفيديو أو الصوت إلى الإنترنت؟","لا. يحدث التفريغ بالكامل على جهازك. يتصل Subtly بالإنترنت فقط لتنزيل النموذج أول مرة وللتحقق من التحديثات."],
 ["ظهرت رسالة «Windows protected your PC» عند التثبيت","ملف التثبيت غير موقّع بشهادة تجارية بعد. اضغط More info ثم Run anyway."],
 ["كم يستغرق التفريغ؟","يعتمد على الجهاز. مع بطاقة NVIDIA يُفرَّغ المقطع في جزء من مدته، وعلى المعالج يستغرق وقتًا أطول؛ اختر نموذج medium للمقاطع الطويلة."],
@@ -308,11 +315,12 @@ feats:[["Transcribes on your computer","Your audio is never uploaded. Whisper ru
 ["Splits by meaning","Picks each caption’s length automatically, one to five words per phrase, or set your own maximum."],
 ["Learns from your corrections","Add recurring names and terms for better accuracy; fixes you repeat are applied automatically next time."],
 ["Export and updates","Add captions to the timeline or export SRT, VTT or TXT. New versions arrive from inside the panel."]],
-steps:[["Install Subtly","One Windows installer with everything included. No Python or libraries to set up by hand."],
+steps:[["Install Subtly","One installer for Windows or macOS with everything included. No Python or libraries to set up by hand."],
 ["Open the sequence and click Transcribe","Use the whole sequence or the In–Out range, and add recurring names if you have any."],
 ["Review, then add to the timeline","Fix any word in the panel, add the captions track and style it in Essential Graphics."]],
-win:["Windows 10 or 11","Python and transcription libraries included","Automatic NVIDIA GPU acceleration"],
-mac:["Apple Silicon and Intel Macs","Requires Python 3.12 from python.org","Runs on the CPU"],
+win:["Windows 10 or 11","Python and transcription libraries included","Downloads the speech model during setup, so it is ready on first use","Automatic NVIDIA GPU acceleration"],
+mac:["One installer with Python and transcription libraries included","macOS on Apple Silicon and Intel","First time: right-click the file and choose Open"],
+dlMacArm:"Apple Silicon (M1 and later)",dlMacIntel:"Intel",macWhich:"Not sure which Mac you have? Apple menu › About This Mac. “Chip Apple M…” means Apple Silicon; “Processor Intel” means Intel.",
 faq:[["Is my video or audio uploaded?","No. Transcription happens entirely on your computer. Subtly only goes online to download the model once and to check for updates."],
 ["Windows shows “Windows protected your PC”","The installer is not signed with a commercial certificate yet. Click More info, then Run anyway."],
 ["How long does transcription take?","It depends on your computer. With an NVIDIA card a clip takes a fraction of its length; on the CPU it takes longer, so pick the medium model for long clips."],
