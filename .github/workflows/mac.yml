@@ -17,10 +17,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-14        # Apple Silicon
+          - runner: macos-latest    # Apple Silicon
             arch: arm64
             pbs: aarch64-apple-darwin
-          - runner: macos-13        # Intel
+          - runner: macos-15-intel  # Intel
             arch: x86_64
             pbs: x86_64-apple-darwin
     runs-on: ${{ matrix.runner }}
