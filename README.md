@@ -1,6 +1,9 @@
-# Subtly
+# Subtly — automatic Arabic captions for Premiere Pro | ترجمة عربية تلقائية لبريمير
 
-**Website:** https://yousefc63.github.io/subtly
+**Website / الموقع:** https://yousefc63.github.io/subtly ·
+**Guide / الدليل:** [ترجمة عربية تلقائية في Premiere Pro خطوة بخطوة](https://yousefc63.github.io/subtly/guide/) · [How to auto-generate Arabic captions in Premiere Pro](https://yousefc63.github.io/subtly/en/guide/)
+
+Premiere Pro's built-in Speech to Text does not support Arabic. Subtly fills that gap: a free extension (CEP panel) that writes Arabic and English captions (subtitles, كابشن) automatically on the timeline.
 
 **Local Whisper captions for Adobe Premiere Pro — Arabic + English.**
 Transcribes the active sequence on your own computer and adds a synced captions track. No cloud, no per-minute cost.
