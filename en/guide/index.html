@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to auto-generate Arabic captions in Premiere Pro (2026) | Subtly</title>
+<meta name="description" content="Premiere Pro Speech to Text still does not support Arabic. This guide shows how to add automatic, synced Arabic captions to your timeline with the free Subtly extension, with SRT export.">
+<link rel="canonical" href="https://yousefc63.github.io/subtly/en/guide/">
+<link rel="alternate" hreflang="ar" href="https://yousefc63.github.io/subtly/guide/">
+<link rel="alternate" hreflang="en" href="https://yousefc63.github.io/subtly/en/guide/">
+<link rel="alternate" hreflang="x-default" href="https://yousefc63.github.io/subtly/guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Subtly">
+<meta property="og:title" content="How to auto-generate Arabic captions in Premiere Pro (2026) | Subtly">
+<meta property="og:description" content="Premiere Pro Speech to Text still does not support Arabic. This guide shows how to add automatic, synced Arabic captions to your timeline with the free Subtly extension, with SRT export.">
+<meta property="og:url" content="https://yousefc63.github.io/subtly/en/guide/">
+<meta property="og:image" content="https://yousefc63.github.io/subtly/assets/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yousefc63.github.io/subtly/assets/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to auto-generate Arabic captions in Premiere Pro", "description": "Premiere Pro Speech to Text still does not support Arabic. This guide shows how to add automatic, synced Arabic captions to your timeline with the free Subtly extension, with SRT export.", "inLanguage": "en", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://yousefc63.github.io/subtly/en/guide/", "image": "https://yousefc63.github.io/subtly/assets/og.jpg", "author": {"@type": "Person", "name": "Yousef Abokamar", "url": "https://yousefc63.github.io/"}, "publisher": {"@type": "Person", "name": "Yousef Abokamar"}, "about": {"@type": "SoftwareApplication", "name": "Subtly", "url": "https://yousefc63.github.io/subtly/en/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Add automatic Arabic captions in Adobe Premiere Pro", "inLanguage": "en", "tool": [{"@type": "HowToTool", "name": "Adobe Premiere Pro"}, {"@type": "HowToTool", "name": "Subtly"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Install Subtly", "text": "Download the Windows or macOS installer from the download section. It includes everything, with no Python or libraries to set up, and it is free."}, {"@type": "HowToStep", "position": 2, "name": "Open the panel", "text": "Restart Premiere, then open Window › Extensions › Subtly."}, {"@type": "HowToStep", "position": 3, "name": "Mark the part you need", "text": "Set In and Out on the sequence around the part you want captioned. With no marks, the whole sequence is transcribed."}, {"@type": "HowToStep", "position": 4, "name": "Pick your settings", "text": "Choose “Arabic (with English words)”, the large-v3 model for the best accuracy, and “Auto” words per line so captions split by meaning."}, {"@type": "HowToStep", "position": 5, "name": "Click Transcribe", "text": "Subtly exports the audio of that range and transcribes it on your computer; the captions then appear in the panel for review and quick fixes."}, {"@type": "HowToStep", "position": 6, "name": "Add them to the timeline", "text": "Click “Add to timeline” to create a new Captions track in the right place, style it in Essential Graphics and save a Track Style. You can also export SRT, VTT or TXT."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Premiere Pro support automatic Arabic captions?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Premiere Pro Speech to Text does not support Arabic as of December 2026, so you need an outside tool or an extension like Subtly."}}, {"@type": "Question", "name": "Is Subtly free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely free, with no subscription or per-minute cost."}}, {"@type": "Question", "name": "Is my video uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Transcription runs on your computer with Whisper; Subtly only goes online to download the model once and to check for updates."}}, {"@type": "Question", "name": "Does it handle Egyptian or Gulf dialects and English words?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly, yes. English words keep their Latin spelling, like design, and common dialects work well; a quick review before export is still a good idea."}}, {"@type": "Question", "name": "Does it work on Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on Apple Silicon and Intel with a single installer. On Windows it uses NVIDIA cards to speed things up."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Subtly", "item": "https://yousefc63.github.io/subtly/en/"}, {"@type": "ListItem", "position": 2, "name": "Arabic captions in Premiere Pro", "item": "https://yousefc63.github.io/subtly/en/guide/"}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%232d8ceb'/%3E%3Crect x='7' y='16' width='18' height='3.2' rx='1.6' fill='%23fff'/%3E%3Crect x='10' y='21.5' width='12' height='3.2' rx='1.6' fill='%23fff' opacity='.7'/%3E%3Ccircle cx='16' cy='10' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1626);--soft:light-dark(#eef3fb,#17213a);--ink:light-dark(#0e1a36,#e9eef8);--mute:light-dark(#53607a,#a3afc6);--line:light-dark(#d9e1ee,#26324e);--blue:#2d8ceb;--blue-ink:light-dark(#1666c4,#7cb8ff);--cap:#ffd84a;--frame:#0c1530}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.12;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:600}
+p{margin:0}a{color:var(--blue-ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:12px;font:600 16px/1.2 "Readex Pro",sans-serif;text-decoration:none;border:1.5px solid transparent}
+.btn.main{background:var(--blue);color:#fff}.btn.main:hover{background:#1f7ad6}
+.btn.alt{border-color:var(--line);color:var(--ink)}.btn.alt:hover{border-color:var(--blue)}
+.btn small{font:500 12.5px/1 "IBM Plex Sans Arabic",sans-serif;opacity:.8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 20px "Readex Pro",sans-serif}
+.logo svg{width:30px;height:30px}
+.top nav{display:flex;gap:20px;margin-inline-start:auto}
+.top nav a{color:var(--mute);text-decoration:none;font-size:15px}.top nav a:hover{color:var(--ink)}
+.lang{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:10px;min-height:40px;min-width:48px;font:600 14px "Readex Pro",sans-serif;cursor:pointer}
+@media(max-width:760px){.top nav{display:none}.lang{margin-inline-start:auto}}
+</style>
+<style>
+.art{max-width:760px;margin:0 auto;padding:48px 20px 72px}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:18px}.crumb a{color:var(--mute)}
+.art h1{font-size:clamp(30px,4.2vw,46px);font-weight:700;line-height:1.15}
+.art .lead{color:var(--mute);font-size:18.5px;margin-top:16px}
+.art .meta{font-size:14px;color:var(--mute);margin-top:14px}
+.art h2{font-size:clamp(23px,2.6vw,29px);margin:44px 0 12px}
+.art h3{font-size:19px;font-weight:600;margin:24px 0 6px}
+.art p{margin:0 0 14px}
+.art ul,.art ol{padding-inline-start:22px;margin:0 0 16px}.art li{margin:6px 0}
+.art .note{background:var(--soft);border-radius:12px;padding:16px 18px;margin:18px 0}
+.art table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15.5px}
+.art th,.art td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.art th{font:600 15px "Readex Pro",sans-serif}
+.art figure{margin:22px 0;text-align:center}.art figure img{max-width:340px;width:100%;border-radius:12px;border:1px solid var(--line)}
+.art figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.art .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
+.art kbd{font:500 14px/1 ui-monospace,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 6px;direction:ltr;unicode-bidi:isolate}
+footer.f{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
+footer.f .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+</style>
+<header class="top"><div class="wrap"><a class="logo" href="../" aria-label="Subtly">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#2d8ceb"/><rect x="7" y="16" width="18" height="3.2" rx="1.6" fill="#fff"/><rect x="10" y="21.5" width="12" height="3.2" rx="1.6" fill="#fff" opacity=".7"/><circle cx="16" cy="10" r="2.6" fill="#fff"/></svg>
+      Subtly
+    </a>
+<nav><a href="../#features">Features</a><a href="../#download">Download</a><a href="../#faq">FAQ</a></nav>
+<a class="lang" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none" href="https://yousefc63.github.io/subtly/guide/" hreflang="ar">ع</a>
+</div></header>
+<main class="art">
+<div class="crumb"><a href="../">Subtly</a> › Arabic captions in Premiere Pro</div>
+<h1>Automatic Arabic captions in Premiere Pro, step by step</h1>
+<p class="lead">Premiere Pro’s Speech to Text does not recognize Arabic yet, so many editors type captions by hand or bounce through outside websites. Here is a way to get Arabic captions synced to the speech, inside Premiere itself.</p>
+<p class="meta">Last updated: December 2026 · 4-minute read</p>
+
+<h2>Why is Arabic missing from Speech to Text?</h2>
+<p>Premiere Pro transcribes speech automatically in several languages, but Arabic is still not one of them as of December 2026, and it does not appear in the language list of the Text panel. So you cannot create Arabic captions from the audio directly the way you can for English.</p><p>The workaround is to transcribe outside Adobe’s engine and bring the result into Premiere as a regular captions track you can edit and style.</p>
+
+<h2>Your options for Arabic captions</h2>
+<table><thead><tr><th>Method</th><th>Pros</th><th>Cons</th></tr></thead><tbody><tr><td>Typing by hand</td><td>Fully accurate</td><td>Very slow, and every line has to be timed by hand</td></tr><tr><td>An outside site or app, then import an SRT</td><td>Automatic transcription</td><td>Uploading your video, subscriptions or minute limits, and extra steps every time</td></tr><tr><td>An extension inside Premiere, like Subtly</td><td>Transcribes on your computer and creates a Captions track right on the timeline</td><td>A one-time install; fastest with an NVIDIA card</td></tr></tbody></table>
+
+<h2>Step by step with Subtly</h2>
+<ol><li><strong>Install Subtly.</strong> Download the Windows or macOS installer from the <a href="../#download">download section</a>. It includes everything, with no Python or libraries to set up, and it is free.</li><li><strong>Open the panel.</strong> Restart Premiere, then open <kbd>Window › Extensions › Subtly</kbd>.</li><li><strong>Mark the part you need.</strong> Set In and Out on the sequence around the part you want captioned. With no marks, the whole sequence is transcribed.</li><li><strong>Pick your settings.</strong> Choose “Arabic (with English words)”, the large-v3 model for the best accuracy, and “Auto” words per line so captions split by meaning.</li><li><strong>Click Transcribe.</strong> Subtly exports the audio of that range and transcribes it on your computer; the captions then appear in the panel for review and quick fixes.</li><li><strong>Add them to the timeline.</strong> Click “Add to timeline” to create a new Captions track in the right place, style it in Essential Graphics and save a Track Style. You can also export SRT, VTT or TXT.</li></ol>
+<figure><img src="../../assets/panel-en.png" alt="The Subtly panel inside Premiere Pro" width="380" height="840" loading="lazy"><figcaption>The Subtly panel inside Premiere Pro</figcaption></figure>
+<div class="cta"><a class="btn main" href="../#download">Download Subtly for free</a></div>
+
+<h2>Tips for more accurate captions</h2>
+<ul><li>Add recurring names and terms in the names box so Whisper spells them correctly.</li><li>If you already have the text (a nasheed, poem or ad script), paste it into the Script box and the captions use your exact text and tashkeel, timed to the audio.</li><li>Keep “Fix Arabic line direction (RTL)” on so English words don’t flip inside Arabic lines in Premiere.</li><li>Use simplified spelling (no hamza or tanween) for casual videos, and turn it off for formal content.</li><li>Words you correct more than once are learned and fixed automatically next time.</li></ul>
+
+<h2>FAQ</h2>
+<h3>Does Premiere Pro support automatic Arabic captions?</h3><p>Not yet. Premiere Pro Speech to Text does not support Arabic as of December 2026, so you need an outside tool or an extension like Subtly.</p><h3>Is Subtly free?</h3><p>Yes, completely free, with no subscription or per-minute cost.</p><h3>Is my video uploaded?</h3><p>No. Transcription runs on your computer with Whisper; Subtly only goes online to download the model once and to check for updates.</p><h3>Does it handle Egyptian or Gulf dialects and English words?</h3><p>Mostly, yes. English words keep their Latin spelling, like design, and common dialects work well; a quick review before export is still a good idea.</p><h3>Does it work on Mac?</h3><p>Yes, on Apple Silicon and Intel with a single installer. On Windows it uses NVIDIA cards to speed things up.</p>
+<div class="note">Subtly is a free tool designed and built by Yousef Abokamar for Arabic-speaking editors. For problems or ideas, use the <a href="../#contact">contact form</a>.</div>
+</main>
+<footer class="f"><div class="wrap"><span>Designed and developed by <a href="https://yousefc63.github.io">Yousef Abokamar</a></span><a href="../">Subtly</a></div></footer>
+</body>
+</html>
