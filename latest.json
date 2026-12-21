@@ -1,6 +1,6 @@
 {
-  "version": "1.1.1",
-  "url": "https://raw.githubusercontent.com/yousefc63/subtly/main/releases/Subtly-Update-1.1.1.zip",
-  "notes_ar": "تحسينات في الواجهة.",
-  "notes_en": "Interface improvements."
+  "version": "1.1.2",
+  "url": "https://raw.githubusercontent.com/yousefc63/subtly/main/releases/Subtly-Update-1.1.2.zip",
+  "notes_ar": "إصلاح توقف اللوحة عند عرض نتيجة التفريغ.",
+  "notes_en": "Fixes the panel stopping when showing transcription results."
 }
