@@ -1,0 +1,15 @@
+#!/bin/bash
+# Runs as root after the package is installed.
+CU=$(stat -f%Su /dev/console)
+if [ -n "$CU" ] && [ "$CU" != "root" ]; then
+  for v in 9 10 11 12 13 14; do
+    sudo -u "$CU" defaults write "com.adobe.CSXS.$v" PlayerDebugMode 1
+  done
+fi
+mkdir -p "/Library/Application Support/Subtly"
+if [ ! -f "/Library/Application Support/Subtly/defaults.json" ]; then
+  echo '{"model":"medium","device":"cpu"}' > "/Library/Application Support/Subtly/defaults.json"
+fi
+xattr -dr com.apple.quarantine "/Library/Application Support/Subtly" 2>/dev/null
+xattr -dr com.apple.quarantine "/Library/Application Support/Adobe/CEP/extensions/com.yousef.autocaptions" 2>/dev/null
+exit 0

@@ -1,0 +1,88 @@
+name: Build macOS installer
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "latest.json"
+      - "mac/**"
+      - ".github/workflows/mac.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-14        # Apple Silicon
+            arch: arm64
+            pbs: aarch64-apple-darwin
+          - runner: macos-13        # Intel
+            arch: x86_64
+            pbs: x86_64-apple-darwin
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: v
+        run: echo "version=$(python3 -c 'import json;print(json.load(open("latest.json"))["version"])')" >> "$GITHUB_OUTPUT"
+
+      - name: Portable Python 3.12
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh api repos/astral-sh/python-build-standalone/releases/latest --jq '.assets[].browser_download_url' \
+                | grep -E "cpython-3\.12\.[0-9]+\+[0-9]+-${{ matrix.pbs }}-install_only\.tar\.gz$" | head -1)
+          echo "Python: $url"
+          curl -sSL "$url" -o py.tgz
+          mkdir -p payload/Library/Application\ Support/Subtly
+          tar -xzf py.tgz -C payload/Library/Application\ Support/Subtly
+          mv payload/Library/Application\ Support/Subtly/python payload/Library/Application\ Support/Subtly/runtime
+          RT="payload/Library/Application Support/Subtly/runtime/bin/python3"
+          "$RT" -m pip install --disable-pip-version-check --no-warn-script-location faster-whisper
+          "$RT" -c "import faster_whisper, ctranslate2; print('faster-whisper', faster_whisper.__version__, 'ctranslate2', ctranslate2.__version__)"
+          find payload -name "__pycache__" -type d -prune -exec rm -rf {} +
+
+      - name: Panel files (signed package)
+        run: |
+          EXT="payload/Library/Application Support/Adobe/CEP/extensions/com.yousef.autocaptions"
+          mkdir -p "$EXT"
+          unzip -q "releases/Subtly-${{ steps.v.outputs.version }}.zxp" -d "$EXT"
+          ls "$EXT"
+
+      - name: Build package
+        run: |
+          mkdir -p scripts && cp mac/postinstall scripts/postinstall && chmod +x scripts/postinstall
+          pkgbuild --root payload --scripts scripts --identifier com.yousef.subtly \
+                   --version "${{ steps.v.outputs.version }}" --install-location / \
+                   "Subtly-${{ steps.v.outputs.version }}-mac-${{ matrix.arch }}.pkg"
+          ls -lh *.pkg
+
+      - name: Install the package and transcribe a real recording
+        run: |
+          sudo installer -pkg "Subtly-${{ steps.v.outputs.version }}-mac-${{ matrix.arch }}.pkg" -target /
+          say -o /tmp/t.aiff "Today we will talk about architecture and design in Cairo."
+          afconvert -f WAVE -d LEI16@48000 -c 2 /tmp/t.aiff /tmp/t.wav
+          "/Library/Application Support/Subtly/runtime/bin/python3" \
+            "/Library/Application Support/Adobe/CEP/extensions/com.yousef.autocaptions/python/transcribe.py" \
+            /tmp/t.wav --model tiny --lang en --device cpu --words-per-line 0 | tee /tmp/out.txt
+          grep -q '"type": "done"' /tmp/out.txt
+          grep -qi 'architecture' /tmp/out.txt
+          cat "/Library/Application Support/Subtly/defaults.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Subtly-mac-${{ matrix.arch }}
+          path: "*.pkg"
+
+      - name: Attach to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${{ steps.v.outputs.version }}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Subtly ${{ steps.v.outputs.version }}" --notes "Subtly ${{ steps.v.outputs.version }}" || true
+          gh release upload "$TAG" "Subtly-${{ steps.v.outputs.version }}-mac-${{ matrix.arch }}.pkg" --clobber
