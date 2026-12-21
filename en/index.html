@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-page="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtly | Automatic Arabic captions for Premiere Pro</title>
+<meta name="description" content="Free Adobe Premiere Pro panel that transcribes Arabic and English speech on your computer with Whisper and adds synced captions to the timeline, with SRT export. Windows and macOS.">
+<meta name="keywords" content="ترجمة تلقائية بريمير, كابشن عربي, ترجمة فيديو عربي, تفريغ صوتي, Premiere Pro, Arabic captions, auto subtitles, Whisper, SRT">
+<link rel="canonical" href="https://yousefc63.github.io/subtly/en/">
+<link rel="alternate" hreflang="ar" href="https://yousefc63.github.io/subtly/">
+<link rel="alternate" hreflang="en" href="https://yousefc63.github.io/subtly/en/">
+<link rel="alternate" hreflang="x-default" href="https://yousefc63.github.io/subtly/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Subtly">
+<meta property="og:title" content="Subtly | Automatic Arabic captions for Premiere Pro">
+<meta property="og:description" content="Free Adobe Premiere Pro panel that transcribes Arabic and English speech on your computer with Whisper and adds synced captions to the timeline, with SRT export. Windows and macOS.">
+<meta property="og:url" content="https://yousefc63.github.io/subtly/en/">
+<meta property="og:image" content="https://yousefc63.github.io/subtly/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Subtly | Automatic Arabic captions for Premiere Pro">
+<meta name="twitter:description" content="Free Adobe Premiere Pro panel that transcribes Arabic and English speech on your computer with Whisper and adds synced captions to the timeline, with SRT export. Windows and macOS.">
+<meta name="twitter:image" content="https://yousefc63.github.io/subtly/assets/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Subtly", "alternateName": ["Subtly captions", "Subtly Premiere Pro"], "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Video editing plug-in", "operatingSystem": "Windows 10, Windows 11, macOS", "softwareVersion": "1.2.0", "inLanguage": ["ar", "en"], "description": "Free Adobe Premiere Pro panel that transcribes Arabic and English speech on your computer with Whisper and adds synced captions to the timeline, with SRT export. Windows and macOS.", "url": "https://yousefc63.github.io/subtly/en/", "image": "https://yousefc63.github.io/subtly/assets/og.jpg", "downloadUrl": ["https://github.com/yousefc63/subtly/raw/main/releases/Subtly-Setup-1.2.0.exe", "https://github.com/yousefc63/subtly/releases/download/v1.2.0/Subtly-1.2.0-mac-arm64.pkg", "https://github.com/yousefc63/subtly/releases/download/v1.2.0/Subtly-1.2.0-mac-x86_64.pkg"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Yousef Abokamar", "url": "https://yousefc63.github.io/"}, "keywords": "ترجمة تلقائية بريمير, كابشن عربي, تفريغ صوتي, Arabic captions, Premiere Pro plugin, Whisper, SRT, subtitles"}</script>
+<meta name="claude:search" content="Landing and download page for Subtly, a Premiere Pro panel that transcribes Arabic and English speech locally with Whisper and adds synced captions. Visitors read what it does, see an animated caption timeline, compare caption splitting, and download the Windows installer or macOS package. Bilingual Arabic/English product site.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%232d8ceb'/%3E%3Crect x='7' y='16' width='18' height='3.2' rx='1.6' fill='%23fff'/%3E%3Crect x='10' y='21.5' width='12' height='3.2' rx='1.6' fill='%23fff' opacity='.7'/%3E%3Ccircle cx='16' cy='10' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1626);--soft:light-dark(#eef3fb,#17213a);--ink:light-dark(#0e1a36,#e9eef8);--mute:light-dark(#53607a,#a3afc6);--line:light-dark(#d9e1ee,#26324e);--blue:#2d8ceb;--blue-ink:light-dark(#1666c4,#7cb8ff);--cap:#ffd84a;--frame:#0c1530}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.12;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:600}
+p{margin:0}a{color:var(--blue-ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:12px;font:600 16px/1.2 "Readex Pro",sans-serif;text-decoration:none;border:1.5px solid transparent}
+.btn.main{background:var(--blue);color:#fff}.btn.main:hover{background:#1f7ad6}
+.btn.alt{border-color:var(--line);color:var(--ink)}.btn.alt:hover{border-color:var(--blue)}
+.btn small{font:500 12.5px/1 "IBM Plex Sans Arabic",sans-serif;opacity:.8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 20px "Readex Pro",sans-serif}
+.logo svg{width:30px;height:30px}
+.top nav{display:flex;gap:20px;margin-inline-start:auto}
+.top nav a{color:var(--mute);text-decoration:none;font-size:15px}.top nav a:hover{color:var(--ink)}
+.lang{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:10px;min-height:40px;min-width:48px;font:600 14px "Readex Pro",sans-serif;cursor:pointer}
+@media(max-width:760px){.top nav{display:none}.lang{margin-inline-start:auto}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Subtly">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#2d8ceb"/><rect x="7" y="16" width="18" height="3.2" rx="1.6" fill="#fff"/><rect x="10" y="21.5" width="12" height="3.2" rx="1.6" fill="#fff" opacity=".7"/><circle cx="16" cy="10" r="2.6" fill="#fff"/></svg>
+      Subtly
+    </a>
+    <nav>
+      <a href="#features" data-t="navFeatures">المزايا</a>
+      <a href="#how" data-t="navHow">طريقة العمل</a>
+      <a href="#download" data-t="navDownload">التنزيل</a>
+      <a href="#faq" data-t="navFaq">أسئلة شائعة</a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="English">EN</button>
+  </div>
+</header>
+
+<style>
+.hero{padding:56px 0 64px;background:linear-gradient(var(--soft),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:700;line-height:1.08}
+.hero .lead{color:var(--mute);font-size:18px;margin-top:18px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:var(--mute);font-size:14.5px;padding:0;list-style:none}
+.facts li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--blue);margin-inline-end:8px;vertical-align:middle}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+/* editor mock */
+.editor{background:#161c2b;border-radius:16px;padding:12px;box-shadow:0 30px 60px -30px rgba(14,26,54,.55);direction:ltr}
+.frame{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--frame)}
+.frame svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.capline{position:absolute;inset-inline:6%;bottom:9%;text-align:center;direction:rtl;font:600 clamp(16px,2.5vw,26px)/1.35 "IBM Plex Sans Arabic",sans-serif;color:#fff}
+.capline span{background:rgba(0,0,0,.62);padding:4px 14px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tl{margin-top:12px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px 8px;font:500 11px/1 "IBM Plex Sans Arabic",sans-serif;color:#8592ad}
+.tl .name{display:flex;align-items:center;justify-content:center;background:#222a3d;border-radius:4px;height:26px}
+.track{position:relative;height:26px;background:#1c2335;border-radius:4px;overflow:hidden}
+.track .clip{position:absolute;top:3px;bottom:3px;border-radius:3px}
+.track.c .clip{background:#3a4a7c;border:1px solid #5a6db0;color:#dfe6ff;font-size:10px;line-height:18px;padding:0 4px;overflow:hidden;white-space:nowrap;direction:rtl}
+.track.c .clip.on{background:var(--blue);border-color:#8cc4ff;color:#fff}
+.track.v .clip{background:#2c5a7a;inset-inline:0}
+.track.a svg{position:absolute;inset:0;width:100%;height:100%}
+.ph{position:absolute;top:-4px;bottom:-4px;width:2px;background:#ff5a4f;left:0;pointer-events:none}
+.tlwrap{position:relative}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 data-t="h1">ترجمات عربية متزامنة مع الكلام، داخل Premiere Pro مباشرة</h1>
+      <p class="lead" data-t="lead">يفرّغ Subtly الكلام على جهازك بتقنية Whisper، ثم يضيفه إلى الخط الزمني مسارَ ترجماتٍ جاهزًا للتنسيق. يفهم العربية حين تتخللها كلمات إنجليزية، ويكتب كل كلمة بلغتها.</p>
+      <div class="cta">
+        <a class="btn main" href="#download"><span data-t="ctaMain">تنزيل مجاني</span></a>
+        <a class="btn alt" href="#how" data-t="ctaHow">كيف يعمل</a>
+      </div>
+      <ul class="facts">
+        <li data-t="f1">يعمل دون إنترنت بعد أول تشغيل</li>
+        <li data-t="f2">لا اشتراك ولا تكلفة لكل دقيقة</li>
+        <li data-t="f3">Windows و macOS</li>
+      </ul>
+    </div>
+
+    <div class="editor" aria-label="Premiere Pro timeline preview" role="img">
+      <div class="frame">
+        <svg class="scene" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a6b"/><stop offset=".62" stop-color="#e98a4d"/><stop offset="1" stop-color="#f6c27a"/></linearGradient>
+          </defs>
+          <rect width="160" height="90" fill="url(#sky)"/>
+          <circle cx="112" cy="50" r="11" fill="#ffd9a0" opacity=".85"/>
+          <g fill="#14213d">
+            <rect x="0" y="58" width="160" height="32"/>
+            <rect x="14" y="40" width="16" height="20"/><path d="M14 40 q8-12 16 0z"/><rect x="21" y="22" width="2.2" height="20"/><path d="M20.4 22 l1.7-4 1.7 4z"/>
+            <rect x="38" y="48" width="22" height="12"/><path d="M38 48 q11-14 22 0z"/>
+            <rect x="66" y="30" width="3" height="30"/><path d="M65.2 30 l2.3-5 2.3 5z"/><rect x="64.5" y="38" width="6" height="1.6"/>
+            <rect x="78" y="44" width="30" height="16"/><path d="M84 44 q9-13 18 0z"/>
+            <rect x="120" y="36" width="12" height="24"/><rect x="136" y="46" width="24" height="14"/><path d="M140 46 q8-9 16 0z"/>
+          </g>
+          <g fill="#ffd9a0" opacity=".55"><rect x="42" y="53" width="2" height="3"/><rect x="47" y="53" width="2" height="3"/><rect x="52" y="53" width="2" height="3"/><rect x="86" y="50" width="2" height="3"/><rect x="92" y="50" width="2" height="3"/><rect x="98" y="50" width="2" height="3"/><rect x="124" y="42" width="2" height="2.6"/><rect x="124" y="48" width="2" height="2.6"/></g>
+        </svg>
+        <p class="capline" id="cap" aria-live="off"><span>النهارده هنتكلم عن العمارة</span></p>
+      </div>
+      <div class="tlwrap">
+        <div class="tl" id="tl">
+          <div class="name">C1</div><div class="track c" id="ctrack"></div>
+          <div class="name">V1</div><div class="track v"><div class="clip" style="left:0;right:0"></div></div>
+          <div class="name">A1</div><div class="track a"><svg id="wave" viewBox="0 0 400 26" preserveAspectRatio="none"></svg></div>
+        </div>
+        <div class="ph" id="ph"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.band{padding:84px 0}
+.band.soft{background:var(--soft)}
+.head{max-width:40em;margin-bottom:40px}
+.head p{color:var(--mute);margin-top:12px;font-size:17.5px}
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:start}
+.flist{display:grid;gap:30px;margin:0;padding:0;list-style:none}
+.flist h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.flist p{color:var(--mute)}
+@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}}
+/* split compare */
+.split{background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:22px}
+.split h3{font-size:17px;font-weight:600;margin-bottom:12px}
+.split .col+.col{margin-top:22px}
+.split ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.split li{background:var(--soft);border-radius:8px;padding:7px 12px;font-weight:500}
+.split .bad li{color:var(--mute)}
+.split .bad li mark{background:none;color:#d4433a;font-weight:600}
+.split .good li{background:color-mix(in srgb,var(--blue) 14%,var(--bg));border-inline-start:4px solid var(--blue)}
+.note{font-size:13.5px;color:var(--mute);margin-top:14px}
+</style>
+<section class="band" id="features">
+  <div class="wrap feat">
+    <div>
+      <div class="head">
+        <h2 data-t="fTitle">مصمَّم للكلام العربي كما يُقال فعلًا</h2>
+        <p data-t="fLead">أغلب أدوات الترجمة التلقائية تتعثر حين يمزج المتحدث العربية بالإنجليزية أو يتكلم باللهجة. Subtly مضبوط لهذا تحديدًا.</p>
+      </div>
+      <ul class="flist" id="flist"></ul>
+    </div>
+    <div class="split">
+      <div class="col bad">
+        <h3 data-t="sBad">تقسيم بعدد كلمات ثابت</h3>
+        <ol id="bad"></ol>
+      </div>
+      <div class="col good">
+        <h3 data-t="sGood">تقسيم Subtly حسب معنى الجملة</h3>
+        <ol id="good"></ol>
+      </div>
+      <p class="note" data-t="sNote">مثال توضيحي. في التقسيم الثابت تنقطع الجملة في منتصفها، أما Subtly فيقطع عند نهاية العبارة ويُبقي الكلمات المترابطة معًا.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:56px;align-items:start}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:26px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--blue);color:#fff;font:700 20px "Readex Pro",sans-serif}
+.steps h3{font-size:20px;font-weight:600;margin:4px 0 6px}
+.steps p{color:var(--mute)}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(14,26,54,.6);background:#232323}
+.shot img{display:block;width:100%;height:auto;max-height:600px;object-fit:cover;object-position:top}
+.shot figcaption{font-size:13.5px;color:var(--mute);padding:10px 14px;background:var(--bg)}
+@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.shot{max-width:360px}}
+</style>
+<section class="band soft" id="how">
+  <div class="wrap how">
+    <div>
+      <div class="head"><h2 data-t="hTitle">ثلاث خطوات من الصوت إلى الترجمة</h2></div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <figure class="shot" style="margin:0">
+      <img id="shot" src="../assets/panel-ar.png" width="380" height="840" alt="لوحة Subtly داخل Premiere Pro">
+      <figcaption data-t="shotCap">لوحة Subtly داخل Premiere Pro، بالواجهة العربية أو الإنجليزية.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.dlc{border:1.5px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.dlc.win{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--bg))}
+.dlc h3{font-size:24px;font-weight:600;display:flex;align-items:center;gap:10px}
+.dlc .tag{font:500 12.5px "IBM Plex Sans Arabic",sans-serif;padding:3px 10px;border-radius:20px;background:var(--soft);color:var(--mute)}
+.dlc ul{margin:0;padding-inline-start:20px;color:var(--mute)}
+.dlc .btn{align-self:flex-start;margin-top:auto}
+.macbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}.macbtns .btn{margin-top:0}
+.which{font-size:13.5px;color:var(--mute)}
+.more{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-size:15.5px}
+@media(max-width:760px){.dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="download">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-t="dTitle">التنزيل</h2>
+      <p data-t="dLead">مجاني. يتطلب Adobe Premiere Pro 2022 أو أحدث. بعد التثبيت أعد تشغيل Premiere وافتح Window ← Extensions ← Subtly.</p>
+    </div>
+    <div class="dl">
+      <div class="dlc win">
+        <h3>Windows <span class="tag" data-t="rec">موصى به</span></h3>
+        <ul id="winList"></ul>
+        <a class="btn main" href="https://github.com/yousefc63/subtly/raw/main/releases/Subtly-Setup-1.2.0.exe"><span data-t="dlWin">تنزيل لـ Windows</span> <small>67 MB</small></a>
+      </div>
+      <div class="dlc">
+        <h3>macOS</h3>
+        <ul id="macList"></ul>
+        <div class="macbtns">
+          <a class="btn alt" href="https://github.com/yousefc63/subtly/releases/download/v1.2.0/Subtly-1.2.0-mac-arm64.pkg"><span data-t="dlMacArm">Apple Silicon (M1 وأحدث)</span> <small>79 MB</small></a>
+          <a class="btn alt" href="https://github.com/yousefc63/subtly/releases/download/v1.2.0/Subtly-1.2.0-mac-x86_64.pkg"><span data-t="dlMacIntel">Intel</span> <small>96 MB</small></a>
+        </div>
+        <p class="which" data-t="macWhich">لمعرفة نوع جهازك: قائمة Apple ← About This Mac. إذا ظهر «Chip Apple M…» فاختر Apple Silicon، وإذا ظهر «Processor Intel» فاختر Intel.</p>
+      </div>
+    </div>
+    <div class="more">
+      <a href="https://github.com/yousefc63/subtly/raw/main/releases/Subtly-Guide-AR.pdf" data-t="guide">دليل التشغيل (PDF)</a>
+      <a href="https://github.com/yousefc63/subtly/raw/main/releases/Subtly-1.2.0.zxp" data-t="zxp">الحزمة الموقّعة (ZXP) للمستخدمين المتقدمين</a>
+      <a href="https://github.com/yousefc63/subtly" data-t="gh">المشروع على GitHub</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font:600 18px/1.4 "Readex Pro",sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;color:var(--blue);flex:none;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding:0 0 18px}
+</style>
+<section class="band soft" id="faq">
+  <div class="wrap">
+    <div class="head"><h2 data-t="qTitle">أسئلة شائعة</h2></div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<style>
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+<footer>
+  <div class="wrap">
+    <span><span data-t="by">تصميم وتطوير</span> <a href="https://yousefc63.github.io">Yousef Abokamar</a></span>
+    <span>Subtly v1.2.0</span>
+  </div>
+</footer>
+
+<script>
+{
+const T={
+ar:{navFeatures:"المزايا",navHow:"طريقة العمل",navDownload:"التنزيل",navFaq:"أسئلة شائعة",
+h1:"ترجمات عربية متزامنة مع الكلام، داخل Premiere Pro مباشرة",
+lead:"يفرّغ Subtly الكلام على جهازك بتقنية Whisper، ثم يضيفه إلى الخط الزمني مسارَ ترجماتٍ جاهزًا للتنسيق. يفهم العربية حين تتخللها كلمات إنجليزية، ويكتب كل كلمة بلغتها.",
+ctaMain:"تنزيل مجاني",ctaHow:"كيف يعمل",f1:"يعمل دون إنترنت بعد أول تشغيل",f2:"لا اشتراك ولا تكلفة لكل دقيقة",f3:"Windows و macOS",
+fTitle:"مصمَّم للكلام العربي كما يُقال فعلًا",fLead:"أغلب أدوات الترجمة التلقائية تتعثر حين يمزج المتحدث العربية بالإنجليزية أو يتكلم باللهجة. Subtly مضبوط لهذا تحديدًا.",
+sBad:"تقسيم بعدد كلمات ثابت",sGood:"تقسيم Subtly حسب معنى الجملة",sNote:"مثال توضيحي. في التقسيم الثابت تنقطع الجملة في منتصفها، أما Subtly فيقطع عند نهاية العبارة ويُبقي الكلمات المترابطة معًا.",
+hTitle:"ثلاث خطوات من الصوت إلى الترجمة",shotCap:"لوحة Subtly داخل Premiere Pro، بالواجهة العربية أو الإنجليزية.",
+dTitle:"التنزيل",dLead:"مجاني. يتطلب Adobe Premiere Pro 2022 أو أحدث. بعد التثبيت أعد تشغيل Premiere وافتح Window ← Extensions ← Subtly.",
+rec:"موصى به",beta:"تجريبي",dlWin:"تنزيل لـ Windows",dlMac:"تنزيل لـ macOS",guide:"دليل التشغيل (PDF)",zxp:"الحزمة الموقّعة (ZXP) للمستخدمين المتقدمين",gh:"المشروع على GitHub",
+qTitle:"أسئلة شائعة",by:"تصميم وتطوير",
+feats:[["تفريغ على جهازك","لا يُرفع الصوت إلى أي خادم. يعمل نموذج Whisper محليًا، ولا تحتاج إلى إنترنت بعد تنزيل النموذج أول مرة."],
+["العربية مع الإنجليزية في جملة واحدة","تُكتب الكلمات الإنجليزية بحروفها مثل design و concept، ويمكنك اختيار كتابة مبسّطة دون همزات أو تنوين."],
+["تقسيم حسب المعنى","يختار طول كل ترجمة تلقائيًا من كلمة إلى خمس كلمات حسب العبارة، أو حدّد أقصى عدد بنفسك."],
+["يتعلّم من تصحيحاتك","أضف الأسماء والمصطلحات المتكررة لرفع الدقة، وما تصحّحه أكثر من مرة يُطبَّق تلقائيًا في المرات القادمة."],
+["تصدير وتحديث","أضف الترجمات إلى الخط الزمني أو صدّرها SRT أو VTT أو TXT، وتصلك الإصدارات الجديدة من داخل اللوحة."]],
+steps:[["ثبّت Subtly","ملف تثبيت واحد على Windows أو macOS يضم كل ما يلزم، دون تثبيت Python أو أي مكتبة يدويًا."],
+["افتح التسلسل واضغط «تفريغ الصوت»","اختر التسلسل كاملًا أو المسافة بين In و Out، واكتب الأسماء المتكررة إن وُجدت."],
+["راجع ثم أضف إلى الخط الزمني","عدّل أي كلمة داخل اللوحة، ثم أضف مسار الترجمات ونسّقه من Essential Graphics."]],
+win:["Windows 10 أو 11","يتضمن Python ومكتبات التفريغ","ينزّل نموذج التفريغ أثناء التثبيت، فيكون جاهزًا من أول استخدام","تسريع تلقائي ببطاقات NVIDIA"],
+mac:["ملف تثبيت واحد يتضمن Python ومكتبات التفريغ","macOS على أجهزة Apple Silicon و Intel","عند أول فتح: انقر بزر الفأرة الأيمن على الملف واختر Open"],
+dlMacArm:"Apple Silicon (M1 وأحدث)",dlMacIntel:"Intel",macWhich:"لمعرفة نوع جهازك: قائمة Apple ← About This Mac. إذا ظهر «Chip Apple M…» فاختر Apple Silicon، وإذا ظهر «Processor Intel» فاختر Intel.",
+faq:[["هل يُرفع الفيديو أو الصوت إلى الإنترنت؟","لا. يحدث التفريغ بالكامل على جهازك. يتصل Subtly بالإنترنت فقط لتنزيل النموذج أول مرة وللتحقق من التحديثات."],
+["ظهرت رسالة «Windows protected your PC» عند التثبيت","ملف التثبيت غير موقّع بشهادة تجارية بعد. اضغط More info ثم Run anyway."],
+["كم يستغرق التفريغ؟","يعتمد على الجهاز. مع بطاقة NVIDIA يُفرَّغ المقطع في جزء من مدته، وعلى المعالج يستغرق وقتًا أطول؛ اختر نموذج medium للمقاطع الطويلة."],
+["هل يمكن تنسيق شكل الترجمات؟","نعم. تُضاف الترجمات مسارَ Captions عاديًا في Premiere، فتنسّقها من Essential Graphics وتحفظ الشكل Track Style لاستخدامه لاحقًا."],
+["كيف أحصل على التحديثات؟","تتحقق اللوحة من وجود إصدار جديد عند فتحها، وتعرض زر «تحديث الآن». بعد التحديث أعد تشغيل Premiere."]],
+bad:["النهارده هنتكلم عن","العمارة الإسلامية في","القاهرة وإزاي الـ design","بتاعها لسه مأثر","فينا لحد دلوقتي"],
+good:["النهارده هنتكلم عن العمارة الإسلامية","في القاهرة","وإزاي الـ design بتاعها","لسه مأثر فينا لحد دلوقتي"],
+badMark:[2,3],imgAlt:"لوحة Subtly داخل Premiere Pro",img:"../assets/panel-ar.png",langBtn:"EN",langLabel:"English",title:"Subtly — ترجمات عربية لبرنامج Premiere Pro"},
+en:{navFeatures:"Features",navHow:"How it works",navDownload:"Download",navFaq:"FAQ",
+h1:"Arabic captions in sync with the speech, right inside Premiere Pro",
+lead:"Subtly transcribes speech on your own computer with Whisper, then adds it to your timeline as a captions track ready to style. It understands Arabic mixed with English and writes each word in its own language.",
+ctaMain:"Free download",ctaHow:"How it works",f1:"Works offline after the first run",f2:"No subscription, no per-minute cost",f3:"Windows and macOS",
+fTitle:"Built for Arabic as people actually speak it",fLead:"Most auto-caption tools stumble when a speaker mixes Arabic with English or speaks in dialect. Subtly is tuned for exactly that.",
+sBad:"Fixed word-count splitting",sGood:"Subtly splits by meaning",sNote:"Illustrative example. Fixed splitting cuts sentences mid-phrase; Subtly breaks at the end of a phrase and keeps related words together.",
+hTitle:"Three steps from audio to captions",shotCap:"The Subtly panel inside Premiere Pro, in Arabic or English.",
+dTitle:"Download",dLead:"Free. Requires Adobe Premiere Pro 2022 or later. After installing, restart Premiere and open Window › Extensions › Subtly.",
+rec:"Recommended",beta:"Beta",dlWin:"Download for Windows",dlMac:"Download for macOS",guide:"User guide (PDF, Arabic)",zxp:"Signed package (ZXP) for advanced users",gh:"Project on GitHub",
+qTitle:"Frequently asked questions",by:"Designed and developed by",
+feats:[["Transcribes on your computer","Your audio is never uploaded. Whisper runs locally, with no internet needed after the model downloads once."],
+["Arabic and English in one sentence","English words keep their Latin spelling, like design and concept, with an option for simplified Arabic spelling."],
+["Splits by meaning","Picks each caption’s length automatically, one to five words per phrase, or set your own maximum."],
+["Learns from your corrections","Add recurring names and terms for better accuracy; fixes you repeat are applied automatically next time."],
+["Export and updates","Add captions to the timeline or export SRT, VTT or TXT. New versions arrive from inside the panel."]],
+steps:[["Install Subtly","One installer for Windows or macOS with everything included. No Python or libraries to set up by hand."],
+["Open the sequence and click Transcribe","Use the whole sequence or the In–Out range, and add recurring names if you have any."],
+["Review, then add to the timeline","Fix any word in the panel, add the captions track and style it in Essential Graphics."]],
+win:["Windows 10 or 11","Python and transcription libraries included","Downloads the speech model during setup, so it is ready on first use","Automatic NVIDIA GPU acceleration"],
+mac:["One installer with Python and transcription libraries included","macOS on Apple Silicon and Intel","First time: right-click the file and choose Open"],
+dlMacArm:"Apple Silicon (M1 and later)",dlMacIntel:"Intel",macWhich:"Not sure which Mac you have? Apple menu › About This Mac. “Chip Apple M…” means Apple Silicon; “Processor Intel” means Intel.",
+faq:[["Is my video or audio uploaded?","No. Transcription happens entirely on your computer. Subtly only goes online to download the model once and to check for updates."],
+["Windows shows “Windows protected your PC”","The installer is not signed with a commercial certificate yet. Click More info, then Run anyway."],
+["How long does transcription take?","It depends on your computer. With an NVIDIA card a clip takes a fraction of its length; on the CPU it takes longer, so pick the medium model for long clips."],
+["Can I style the captions?","Yes. They are a regular Captions track in Premiere, so style them in Essential Graphics and save a Track Style for later."],
+["How do I get updates?","The panel checks for a new version when it opens and shows an Update now button. Restart Premiere afterwards."]],
+bad:["النهارده هنتكلم عن","العمارة الإسلامية في","القاهرة وإزاي الـ design","بتاعها لسه مأثر","فينا لحد دلوقتي"],
+good:["النهارده هنتكلم عن العمارة الإسلامية","في القاهرة","وإزاي الـ design بتاعها","لسه مأثر فينا لحد دلوقتي"],
+badMark:[2,3],imgAlt:"The Subtly panel inside Premiere Pro",img:"../assets/panel-en.png",langBtn:"ع",langLabel:"العربية",title:"Subtly — Arabic captions for Premiere Pro"}};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang=document.documentElement.dataset.page||"ar";
+try{const s=localStorage.getItem("subtly-lang");if(s==="en"||s==="ar")lang=s;}catch(e){}
+
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=t.title;
+  document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t;if(t[k]!=null)el.textContent=t[k];});
+  document.getElementById("flist").innerHTML=t.feats.map(f=>`<li><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></li>`).join("");
+  document.getElementById("steps").innerHTML=t.steps.map(s=>`<li><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div></li>`).join("");
+  document.getElementById("winList").innerHTML=t.win.map(x=>`<li>${esc(x)}</li>`).join("");
+  document.getElementById("macList").innerHTML=t.mac.map(x=>`<li>${esc(x)}</li>`).join("");
+  document.getElementById("faqList").innerHTML=t.faq.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
+  document.getElementById("bad").innerHTML=t.bad.map((x,i)=>`<li dir="rtl">${t.badMark.includes(i)?`<mark>${esc(x)}</mark>`:esc(x)}</li>`).join("");
+  document.getElementById("good").innerHTML=t.good.map(x=>`<li dir="rtl">${esc(x)}</li>`).join("");
+  const img=document.getElementById("shot");img.src=t.img;img.alt=t.imgAlt;
+  const b=document.getElementById("lang");b.textContent=t.langBtn;b.setAttribute("aria-label",t.langLabel);
+}
+document.getElementById("lang").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("subtly-lang",lang)}catch(e){}render();});
+render();
+
+/* editor mock: captions follow a playhead over a 10 s loop */
+const caps=[[0,1.6,"النهارده هنتكلم عن العمارة",[2,3]],[1.7,3.4,"الإسلامية في القاهرة",[0]],[3.5,5.6,"وإزاي الـ design بتاعها",[1,2]],[5.7,7.4,"لسه مأثر فينا",[0,1]],[7.5,9.4,"لحد دلوقتي",[1]]];
+const D=10,track=document.getElementById("ctrack");
+track.innerHTML=caps.map((c,i)=>`<div class="clip" data-i="${i}" style="left:${c[0]/D*100}%;width:${(c[1]-c[0])/D*100}%">${esc(c[2])}</div>`).join("");
+const clips=[...track.children],capEl=document.getElementById("cap"),ph=document.getElementById("ph"),tl=document.getElementById("tl");
+/* waveform */
+{let p="";for(let x=0;x<400;x+=3){const tt=x/400*D;const on=caps.some(c=>tt>=c[0]&&tt<=c[1]);const h=on?3+Math.abs(Math.sin(x*.37)*Math.cos(x*.11))*10:0.8;p+=`<rect x="${x}" y="${13-h}" width="2" height="${h*2}" rx="1"/>`;}
+document.getElementById("wave").innerHTML=`<g fill="#4fc38a">${p}</g>`;}
+let cur=-1;
+function show(i,tt){
+  if(i!==cur){clips.forEach((c,k)=>c.classList.toggle("on",k===i));cur=i;}
+  if(i<0){capEl.innerHTML="";return;}
+  capEl.innerHTML=`<span>${esc(caps[i][2])}</span>`;
+}
+function place(tt){const r=tl.getBoundingClientRect(),left=52;ph.style.left=(left+(r.width-left)*(tt/D))+"px";}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(still){place(2.5);show(1,3.4);}
+else{const t0=performance.now();const tick=now=>{const tt=((now-t0)/1000)%D;place(tt);show(caps.findIndex(c=>tt>=c[0]&&tt<=c[1]),tt);requestAnimationFrame(tick);};requestAnimationFrame(tick);}
+}
+</script>
+</body>
+</html>
