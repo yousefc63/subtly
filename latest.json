@@ -1,6 +1,6 @@
 {
-  "version": "1.2.0",
-  "url": "https://raw.githubusercontent.com/yousefc63/subtly/main/releases/Subtly-Update-1.2.0.zip",
-  "notes_ar": "التثبيت ينزّل نموذج التفريغ مسبقًا، وتحسينات لنسخة macOS.",
-  "notes_en": "The installer now downloads the speech model up front; macOS improvements."
+  "version": "1.3.0",
+  "url": "https://raw.githubusercontent.com/yousefc63/subtly/main/releases/Subtly-Update-1.3.0.zip",
+  "notes_ar": "خانة «النص المكتوب»: الصق النص بالتشكيل وتظهر الترجمات به كما هو بتوقيت الصوت. والمصدر الافتراضي أصبح من In إلى Out.",
+  "notes_en": "New Script box: paste your text with its tashkeel and the captions use it exactly, timed to the audio. In/Out is now the default source."
 }
